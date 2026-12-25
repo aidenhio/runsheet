@@ -1,0 +1,17 @@
+---
+- name: Say hello
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Greet
+      ansible.builtin.debug:
+        msg: "Hello from {{ inventory_hostname }}, running {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}"
+
+    - name: Check disk space
+      ansible.builtin.command: df -h /
+      register: disk
+      changed_when: false
+
+    - name: Show disk space
+      ansible.builtin.debug:
+        var: disk.stdout_lines

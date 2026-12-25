@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runsheet"
+version = "0.1.0"
+description = "A small, single-VM web UI and API for Ansible"
+requires-python = ">=3.10"
+dependencies = [
+  "ansible>=9",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0",
+  "cryptography[ssh]>=42",
+  "pyyaml>=6",
+  "cronsim>=2.6",
+  "tzdata",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[project.scripts]
+runsheet = "runsheet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["runsheet*"]
+
+[tool.setuptools.package-data]
+runsheet = ["static/**/*"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501", "B904"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

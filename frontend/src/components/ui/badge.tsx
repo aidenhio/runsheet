@@ -1,0 +1,12 @@
+import type * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+export function Badge({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      className={cn("inline-flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-0.5 text-xs whitespace-nowrap text-secondary-foreground", className)}
+      {...props}
+    />
+  )
+}

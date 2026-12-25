@@ -1,0 +1,20 @@
+[Unit]
+Description=Runsheet, a web UI for Ansible
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=runsheet
+Group=runsheet
+WorkingDirectory=/var/lib/runsheet
+Environment=HOME=/var/lib/runsheet
+Environment=RUNSHEET_DATA=/var/lib/runsheet/data
+Environment=LANG=C.UTF-8
+EnvironmentFile=-/etc/runsheet.env
+ExecStart=/opt/runsheet/venv/bin/runsheet serve
+Restart=on-failure
+TimeoutStopSec=20
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
